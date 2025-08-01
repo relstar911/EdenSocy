@@ -1,0 +1,80 @@
+.App {
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Fabric.js canvas customizations */
+.canvas-container canvas {
+  border-radius: 12px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom node styles for different content types */
+.node-video {
+  border-left: 4px solid #ef4444;
+}
+
+.node-audio {
+  border-left: 4px solid #f59e0b;
+}
+
+.node-pdf {
+  border-left: 4px solid #8b5cf6;
+}
+
+.node-image {
+  border-left: 4px solid #06b6d4;
+}
+
+.node-ai-summary {
+  border-left: 4px solid #22c55e;
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+}
+
+/* Connection line animations */
+.connection-line {
+  animation: drawLine 0.5s ease-out;
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Toolbar styles */
+.toolbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(229, 231, 235, 0.8);
+}
+
+/* Sidebar styles */
+.sidebar {
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+/* Modal styles */
+.modal-overlay {
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(4px);
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease-in-out;
+  }
+  
+  .sidebar.open {
+    transform: translateX(0);
+  }
+}
